@@ -17,8 +17,6 @@ html[data-look="sky"] #skyFilm{opacity:1}
 html[data-film="1"] #cube3d{opacity:0}
 html[data-film="1"] .world,html[data-film="1"] .marquee,html[data-film="1"] #flight{animation:none!important;opacity:0!important}
 html[data-film="1"] .hero .sky-t,html[data-film="1"] .sigil,html[data-film="1"] .hero .type{visibility:hidden}
-#skyVeil{position:fixed;inset:0;z-index:1;background:#060816;opacity:var(--film-veil,0);pointer-events:none;transition:opacity .15s linear}
-html[data-film="1"] .page > section:not(.hero),html[data-film="1"] .marquee{background:linear-gradient(180deg,rgba(6,8,22,.72),rgba(6,8,22,.86))}
 .sound{display:none}
 html[data-look="sky"] .sound{display:inline-flex}
 html[data-look="sky"] #stage3d:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,5,24,.3),rgba(10,5,24,.2) 42%,rgba(10,5,24,.18) 64%,rgba(10,5,24,.28))}
@@ -178,14 +176,3 @@ html[lang="fa"] .credits{letter-spacing:0;font-family:inherit}
 .sigil .inf{font:400 30px/1 Georgia,serif;color:#ffd6a0}
 html[data-look="sky"] .sigil{display:flex}
 @media(max-width:760px){.sigil{top:14px;left:18px;opacity:.6}.sigil .inf{font-size:22px}}
-
-/* Module atmosphere: quiet depth, layered frames, cinematic counter-lens. */
-.frame canvas.viz{background:radial-gradient(70% 60% at 50% 48%,rgba(40,32,90,.25),rgba(6,9,24,.92))}
-.lens-card{position:relative;overflow:hidden}
-.lens-card:before{content:"";position:absolute;inset:8px -8px -8px 8px;border:1px solid color-mix(in srgb,var(--a) 24%,transparent);border-radius:20px;pointer-events:none;transition:transform .5s,opacity .5s;opacity:.45}
-.lens-card:hover:before,.lens-card:focus-within:before{transform:translate(4px,4px);opacity:1}
-.lens-card .counter{border-left:2px solid var(--a);padding-left:14px}
-html[lang="fa"] .lens-card .counter{border-left:0;border-right:2px solid var(--a);padding-left:0;padding-right:14px}
-#join{position:relative;overflow:hidden}
-#join:before{content:"";position:absolute;inset:0;background:url(realm.jpg) center/cover;opacity:.18;pointer-events:none;mix-blend-mode:screen}
-#join>*{position:relative}
