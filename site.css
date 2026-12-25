@@ -6,7 +6,7 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--a);color:#000}
 .world{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s}
 html[data-look="earth"] .sky,html[data-look="sky"] .earth{opacity:0}
-.earth .photo{position:absolute;inset:0;background:url(/showcase/human.jpg) center/cover;opacity:.16;filter:saturate(1.3) hue-rotate(-10deg);animation:kb 40s ease-in-out infinite alternate}
+.earth .photo{position:absolute;inset:0;background:url(human.jpg) center/cover;opacity:.16;filter:saturate(1.3) hue-rotate(-10deg);animation:kb 40s ease-in-out infinite alternate}
 .earth .grid{position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;transform:perspective(600px) rotateX(70deg) translateY(30%);animation:gridrun 6s linear infinite;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
 .earth .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(79,216,255,.18),transparent 70%),radial-gradient(50% 40% at 20% 80%,rgba(123,92,255,.16),transparent 70%)}
 #cube3d{position:absolute;inset:0}
