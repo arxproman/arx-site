@@ -296,13 +296,20 @@
       if (!film.muted) film.play().catch(function () { film.muted = true; });
       sync();
     });
-    var obs = new MutationObserver(sync);
+    function veil() {
+      var v = window.SKY_FILM_ON ? Math.min(.92, (window.scrollY || 0) / Math.max(1, innerHeight) * 1.15) : 0;
+      document.documentElement.style.setProperty("--film-veil", v.toFixed(3));
+    }
+    addEventListener("scroll", veil, { passive: true });
+    addEventListener("resize", veil);
+    sync();
+    var obs = new MutationObserver(function () { sync(); veil(); });
     obs.observe(html, { attributes: true, attributeFilter: ["data-look", "data-lite"] });
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) film.pause();
       else if (window.SKY_FILM_ON) film.play().catch(function () {});
     });
-    sync();
+    sync(); veil();
   })();
   window.ArxSite.init();
 })();

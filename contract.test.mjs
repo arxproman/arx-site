@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ARX showcase contract test: static contract/i18n/asset checks + optional browser run.
- * Usage: node arx/public/showcase/contract.test.mjs
+ * Usage: node contract.test.mjs
  * Optional: PLAYWRIGHT_MODULE=/path/to/playwright node ...
  */
 import fs from "node:fs";
@@ -39,11 +39,11 @@ check("dynamic i18n parity", enDynKeys.length === faDynKeys.length &&
 
 // 2. Every local script, stylesheet, image and font reference exists.
 const refs = [
-  ...html.matchAll(/(?:src|href)="\/showcase\/([^"]+)"/g),
+  ...html.matchAll(/(?:src|href)="\/([^"]+)"/g),
   ...fs.readdirSync(dir).filter((f) => f.endsWith(".css") || f.endsWith(".js"))
     .flatMap((f) => [...read(f).matchAll(/url\(([^)]+)\)/g)]
       .map((m) => ({ 1: m[1].replace(/^["']|["']$/g, "") })))
-].map((m) => m[1].split("?")[0].replace(/^\/showcase\//, ""))
+].map((m) => m[1].split("?")[0])
   .filter((p) => !p.startsWith("data:") && !p.startsWith("http"));
 const missing = [...new Set(refs)].filter((r) => !fs.existsSync(path.join(dir, r)));
 check("local assets exist", missing.length === 0, `${new Set(refs).size} refs${missing.length ? ": " + missing.join(", ") : ""}`);
@@ -67,7 +67,7 @@ if (pwPath) {
   const errors = [];
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("http://127.0.0.1:4420/showcase/index.html", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:4421/index.html", { waitUntil: "load" });
   const state = await page.evaluate(() => ({
     valid: window.ArxSiteContract.validate(),
     diag: window.ArxDiagnostics.ok,
