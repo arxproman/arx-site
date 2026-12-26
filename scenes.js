@@ -732,6 +732,7 @@
     raf = requestAnimationFrame(loop);
     if (low && now - last < 30) return; // about 30 fps is enough on small machines
     if (themeName === "sky" && window.SKY_FILM_ON) return;
+    if (themeName === "arx" && now - last < 32) return; // earth: steady 30 fps cap
     if (!low) adapt(now - last);
     draw(now);
   }
@@ -767,7 +768,16 @@
       low = !!opts.low; still = !!opts.still;
       try { renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: true, powerPreference: "high-performance" }); }
       catch (e) { document.body.classList.add("no-webgl"); return; }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1 : 1.75));
+      try {
+        var gl = renderer.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info");
+        var dev = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
+        if (/swiftshader|llvmpipe|software/i.test(dev)) {
+          // No GPU: skip WebGL entirely, use the lightweight 2D layer.
+          low = true; renderer.dispose(); renderer = null;
+          document.body.classList.add("no-webgl"); return;
+        }
+      } catch (e) {}
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, low ? 1 : 1.25));
       host.appendChild(renderer.domElement);
       resize();
       setTheme(opts.theme);

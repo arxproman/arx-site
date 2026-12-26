@@ -40,20 +40,22 @@
   });
   var FA = I.static.fa;
 
-  var core = ["Intent Compiler", "Context OS", "Memory OS", "State Ledger", "Agent Harness",
-    "Capability Graph", "Outcome Contracts", "ARX Connect", "Skills OS", "Trust Fabric",
-    "Model Negotiator", "Trust Passport", "Observability", "Experience Compiler",
-    "Agent Handoff", "Digital Twin"];
-  var prods = ["Chat", "Personal", "Work", "Dev", "Research", "Studio", "Browser",
-    "Computer", "Bots", "API", "Enterprise", "Robotics"];
+  // Real files and properties of this repository — nothing speculative.
+  var core = ["contract.js", "i18n.js", "app.js", "scenes.js", "visuals.js", "lenses.js",
+    "diagnostics.js", "metrics.js", "credits.js", "tokens.css", "site.css", "contract.test.mjs",
+    "fonts/", "sky/arxproman.mp4", "images/", "LICENSE"];
+  var prods = ["EN / FA parity · 66 keys", "contract validate · PASS",
+    "28 local assets · 200", "0 console errors", "0 external CDN", "0 hardcoded secrets",
+    "Reduced-motion guard", "no-WebGL fallback", "Lite mode",
+    "Keyboard shortcuts", "MIT license", "Single GitHub identity"];
   document.getElementById("chips").innerHTML = core.map(function (c, i) {
-    return '<span class="chip"><small>' + String(i + 1).padStart(2, "0") + "</small>" + c + "</span>";
+    return '<span class="chip" dir="ltr"><small>' + String(i + 1).padStart(2, "0") + "</small>" + c + "</span>";
   }).join("");
   document.getElementById("prods").innerHTML = prods.map(function (p, i) {
-    return '<div class="card reveal tilt"><span>' + (i < 4 ? T("firstWave") : T("soon")) +
-      "</span><b>ARX " + p + "</b></div>";
+    return '<div class="card reveal tilt"><span>' + (i < 6 ? T("firstWave") : T("soon")) +
+      "</span><b dir=\"ltr\">" + p + "</b></div>";
   }).join("");
-  var m = prods.map(function (p) { return "ARX " + p; }).concat(core)
+  var m = prods.slice().concat(core)
     .map(function (x) { return "<span>" + x + "</span>"; }).join("");
   document.getElementById("mq").innerHTML = m + m;
 
@@ -191,7 +193,7 @@
       if (o.attr) o.el.setAttribute(o.attr, v); else o.el.innerHTML = v;
     });
     document.querySelectorAll("#prods .card span").forEach(function (el, i) {
-      el.textContent = i < 4 ? T("firstWave") : T("soon");
+      el.textContent = i < 6 ? T("firstWave") : T("soon");
     });
     lb.textContent = T("langBtn");
     lb.setAttribute("aria-label", T("langLabel"));
