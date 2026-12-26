@@ -8,7 +8,7 @@
 <meta name="description" data-i18n="metaDesc" data-i18n-attr="content" content="ARX is an open-source engineering workspace by two anonymous programmers, arx and arxproman. Source, contract, tests and audits are public.">
 <meta property="og:title" data-i18n="ogTitle" data-i18n-attr="content" content="ARX — Intelligence Operating System">
 <meta property="og:description" data-i18n="ogDesc" data-i18n-attr="content" content="ARX is an independent Intelligence Operating System, built by two anonymous programmers: arx and arxproman.">
-<meta property="og:image" content="poster.jpg">
+<meta property="og:image" content="architecture.png">
 <meta property="og:image:alt" content="ARX and ARXProman poster">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303060d'/%3E%3Ctext x='16' y='23' font-size='20' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234fd8ff'%3EA%3C/text%3E%3C/svg%3E">
@@ -23,14 +23,13 @@
 <div id="live" class="sr-only" aria-live="polite"></div>
 <div id="cursor"></div>
 <div class="world earth"><div class="photo"></div><div class="glow"></div><div class="grid"></div></div>
-<div class="world sky"><div class="l poster"></div><div class="l realm"></div><div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div><canvas id="stars"></canvas><div class="veil"></div></div>
-<div id="stage3d"><div id="cube3d"></div><video id="skyFilm" src="sky/arxproman.mp4" poster="sky/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+<div class="world sky"><div class="tech-fallback"></div><div class="l poster"></div><div class="l realm"></div><div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div><canvas id="stars"></canvas><div class="veil"></div></div>
+<div id="stage3d"><div id="cube3d"></div></div>
 
 <nav>
   <a class="logo" href="#top">ARX</a>
   <a class="l" href="#vision" data-i18n="navVision">Vision</a><a class="l" href="#core" data-i18n="navCore">Core</a><a class="l" href="#products" data-i18n="navProducts">Products</a><a class="l" href="#lab" data-i18n="navLab">Lab</a><a class="l" href="#team" data-i18n="navTeam">Team</a><a class="l" href="#join" data-i18n="navJoin">Join</a>
   <button class="lang lite" id="liteBtn" type="button" aria-label="Lite mode">Lite</button>
-  <button class="lang sound" id="soundBtn" type="button" aria-label="Sound" aria-pressed="false">♪</button>
   <button class="lang" id="langBtn" type="button" aria-label="Switch to Persian">فا</button>
   <button class="look" id="lookBtn">ARXProman · Sky →</button>
 </nav>
@@ -45,9 +44,9 @@
       <p class="lead" style="margin-top:24px" data-i18n="heroEarthLead">An open engineering workspace. Every claim here points to source, contract, tests or measurement. Critique is welcome.</p>
     </div>
     <div class="w sky-t">
-      <span class="tag" data-i18n="heroSkyTag">ARXProman · Sky · beyond the map</span>
-      <h1 data-i18n="heroSkyTitle">Dream beyond.<br><span class="grad">Build forever.</span></h1>
-      <p class="lead" style="margin-top:24px" data-i18n="heroSkyLead">One Ocean. Many Rivers. A world where every idea gets an agent, and every agent comes home with proof.</p>
+      <span class="tag" data-i18n="heroSkyTag">ARXProman · Sky · network of intelligences</span>
+      <h1 data-i18n="heroSkyTitle">Observe the network.<br><span class="grad">Verify every link.</span></h1>
+      <p class="lead" style="margin-top:24px" data-i18n="heroSkyLead">One contract. Sixteen modules. Every connection testable in the repository.</p>
     </div>
     <p class="type" id="typed"></p>
     <div class="actions">
@@ -107,8 +106,8 @@
     <div class="split">
       <div class="reveal">
         <p class="eyebrow" data-i18n="worldsEyebrow">06 — Two worlds</p>
-        <h2 data-i18n="worldsTitle">Earth builds.<br><span class="grad">Sky dreams.</span></h2>
-        <p class="lead" data-i18n="worldsLead">ARX is source, tests and measurement. ARXProman is the film and the parable.</p>
+        <h2 data-i18n="worldsTitle">Earth builds.<br><span class="grad">Sky observes.</span></h2>
+        <p class="lead" data-i18n="worldsLead">ARX is source, tests and measurement. ARXProman is the live network graph.</p>
         <div class="actions"><button class="btn look2" type="button" data-i18n="switchWorlds">Switch worlds ↗</button></div>
       </div>
       <div class="frame reveal tilt"><canvas class="viz" data-viz="worlds" role="img" aria-label="Water, a distant ridge and stars above with a rising bubble" data-i18n="realmAlt" data-i18n-attr="aria-label"></canvas></div>
@@ -125,10 +124,10 @@
       <button class="lens-btn" type="button" data-lens-choice="air" aria-pressed="true" data-i18n="lensAir">Air</button>
     </div>
     <div class="lens-card reveal" data-lens="air">
-      <small data-i18n="lensParableLabel">Parable</small>
-      <p data-lens-claim>Air sits above both and judges neither.</p>
+      <small data-i18n="lensParableLabel">Frame</small>
+      <p data-lens-claim>A public graph makes every module visible.</p>
       <button class="lens-counter-btn" type="button" data-lens-counter-btn aria-expanded="false" data-i18n="lensCounter">See the counter ↗</button>
-      <p class="counter" data-lens-counter-text hidden>Or air is borrowed from a world that asked for no witness.</p>
+      <p class="counter" data-lens-counter-text hidden>Visibility is not correctness; read the implementation.</p>
       <small class="lens-note" data-i18n="lensNote">Only display preferences are stored in your browser.</small>
     </div>
   </section>
@@ -136,10 +135,10 @@
   <section id="team">
     <p class="eyebrow" data-i18n="teamEyebrow">08 — The team</p>
     <h2 class="reveal" data-i18n="teamTitle">Two programmers.<br><span class="grad">No names.</span></h2>
-    <div class="frame reveal" style="margin-top:30px"><img src="poster.jpg" alt="Two anonymous figures facing a luminous galaxy" data-i18n="posterAlt" data-i18n-attr="alt" loading="lazy"><div class="poster-names"><span>arxproman</span><span>arx</span></div></div>
+    <div class="frame reveal" style="margin-top:30px"><img src="architecture.png" alt="System topology diagram of sixteen modules connected to one contract" data-i18n="posterAlt" data-i18n-attr="alt" loading="lazy"><div class="poster-names"><span>arxproman</span><span>arx</span></div></div>
     <div class="team">
-      <div class="who proman reveal"><div class="av">P</div><b>arxproman</b><p data-i18n="whoArxproman">The sky world.</p></div>
-      <div class="who arx reveal"><div class="av">A</div><b>arx</b><p data-i18n="whoArx">The earth world.</p></div>
+      <div class="who proman reveal"><div class="av">P</div><b>arxproman</b><p data-i18n="whoArxproman">Network &amp; systems.</p></div>
+      <div class="who arx reveal"><div class="av">A</div><b>arx</b><p data-i18n="whoArx">Runtime &amp; proof.</p></div>
     </div>
     <p class="motto reveal" data-i18n="motto">One Ocean. <span class="grad">Many Rivers.</span></p>
   </section>

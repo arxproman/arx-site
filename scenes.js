@@ -408,199 +408,103 @@
     };
   }
 
-  /* ---------- sky theme: the ARXPROMAN cosmic language — nebula, galaxies, one luminous core, many rivers of light ---------- */
+  /* ---------- sky theme: real system topology — 16 modules wired to one contract ---------- */
   function skyViewScene(q, dot) {
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(48, 1, .1, 400);
+    const camera = new THREE.PerspectiveCamera(45, 1, .1, 200);
     const root = new THREE.Group(); scene.add(root);
-    const flow = new THREE.Group(); scene.add(flow);
 
-    function galaxyTex() {
-      return canvasTexture(512, 512, (g) => {
-        g.clearRect(0, 0, 512, 512);
-        const cx = 256, cy = 256;
-        const h = g.createRadialGradient(cx, cy, 8, cx, cy, 220);
-        h.addColorStop(0, "rgba(255,225,175,.75)");
-        h.addColorStop(.18, "rgba(170,130,255,.4)");
-        h.addColorStop(.5, "rgba(55,95,210,.14)");
-        h.addColorStop(1, "rgba(0,0,0,0)");
-        g.fillStyle = h; g.fillRect(0, 0, 512, 512);
-        g.globalCompositeOperation = "lighter";
-        for (let a = 0; a < 2; a++) {
-          for (let i = 0; i < (q.low ? 600 : 1500); i++) {
-            const t = Math.random(), r = 14 + Math.pow(t, .72) * 200;
-            const th = a * Math.PI + r * .026 + (Math.random() - .5) * .4;
-            const x = cx + Math.cos(th) * r, y = cy + Math.sin(th) * r * .62;
-            g.fillStyle = t < .22 ? "rgba(255,220,165,.5)" : (t < .6 ? "rgba(170,140,255,.32)" : "rgba(110,190,255,.22)");
-            g.beginPath(); g.arc(x, y, .6 + Math.random() * 1.9, 0, TAU); g.fill();
-          }
-        }
-        const c = g.createRadialGradient(cx, cy, 0, cx, cy, 54);
-        c.addColorStop(0, "rgba(255,250,235,1)");
-        c.addColorStop(.28, "rgba(255,195,125,.8)");
-        c.addColorStop(1, "rgba(255,150,90,0)");
-        g.fillStyle = c; g.fillRect(cx - 60, cy - 60, 120, 120);
+    function label(text, color) {
+      return canvasTexture(320, 48, (g) => {
+        g.clearRect(0, 0, 320, 48);
+        g.fillStyle = "rgba(7,13,30,.86)";
+        g.strokeStyle = color; g.lineWidth = 1;
+        g.beginPath(); g.roundRect(2, 4, 316, 40, 6); g.fill(); g.stroke();
+        g.fillStyle = "#e6f0ff"; g.font = "600 18px ui-monospace,monospace";
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.fillText(text, 160, 25);
       });
     }
 
-    function nebulaTex() {
-      return canvasTexture(256, 256, (g) => {
-        g.clearRect(0, 0, 256, 256);
-        for (let i = 0; i < 34; i++) {
-          const x = rand(46, 210), y = rand(46, 210), r = rand(28, 92);
-          const gr = g.createRadialGradient(x, y, 0, x, y, r);
-          gr.addColorStop(0, i % 2 ? "rgba(96,62,205,.13)" : "rgba(34,132,225,.11)");
-          gr.addColorStop(1, "rgba(0,0,0,0)");
-          g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-        }
-      });
+    // Floor grid: an engineering plane, not a landscape.
+    const grid = new THREE.GridHelper(44, 44, 0x265e94, 0x132c4c);
+    grid.position.y = -4.6; grid.material.transparent = true; grid.material.opacity = .38;
+    root.add(grid);
+
+    // Central contract core: wireframe icosahedron, two rings, one measured light.
+    const core = new THREE.Group(); root.add(core);
+    const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1),
+      new THREE.MeshBasicMaterial({ color: 0x7fd8ff, wireframe: true, transparent: true, opacity: .55 }));
+    core.add(ico);
+    core.add(new THREE.Mesh(new THREE.SphereGeometry(.9, 24, 16),
+      new THREE.MeshBasicMaterial({ color: 0x091326 })));
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.55, .012, 8, 80),
+      new THREE.MeshBasicMaterial({ color: 0xffc98a, transparent: true, opacity: .65 }));
+    ringA.rotation.x = 1.2; core.add(ringA);
+    const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.75, .008, 8, 80),
+      new THREE.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: .45 }));
+    ringB.rotation.set(.4, 1.1, 0); core.add(ringB);
+    const heart = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffe8c8,
+      transparent: true, opacity: .75, blending: THREE.AdditiveBlending, depthWrite: false }));
+    heart.scale.setScalar(1.4); core.add(heart);
+    const coreLabel = new THREE.Sprite(new THREE.SpriteMaterial({ map: label("CONTRACT v1.0.0", "#ffc98a"),
+      transparent: true, depthWrite: false }));
+    coreLabel.position.set(0, -2.15, 0); coreLabel.scale.set(3.2, .48, 1); core.add(coreLabel);
+
+    // Sixteen real files from this repository, each connected to the contract.
+    const NAMES = ["contract.js", "i18n.js", "app.js", "scenes.js", "visuals.js", "lenses.js",
+      "diagnostics.js", "metrics.js", "credits.js", "tokens.css", "site.css", "contract.test.mjs",
+      "fonts/", "gridtech.jpg", "architecture.png", "LICENSE"];
+    const nodes = [], packets = [];
+    const packGeo = new THREE.SphereGeometry(.07, 8, 6);
+    for (let i = 0; i < NAMES.length; i++) {
+      const a = (i / NAMES.length) * TAU - Math.PI / 2;
+      const outer = i % 2 === 0, r = outer ? 6.2 : 4.5;
+      const p = new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r * .72 + (outer ? .3 : -.3), (i % 3 - 1) * .8);
+      const col = i % 2 === 0 ? 0x7fd8ff : 0xffc98a;
+      const hex = i % 2 === 0 ? "#7fd8ff" : "#ffc98a";
+      const g = new THREE.Group(); g.position.copy(p); root.add(g);
+      g.add(new THREE.Mesh(new THREE.OctahedronGeometry(.19, 0),
+        new THREE.MeshBasicMaterial({ color: col, wireframe: true })));
+      const lt = new THREE.Sprite(new THREE.SpriteMaterial({ map: label(NAMES[i], hex),
+        transparent: true, depthWrite: false }));
+      lt.position.set(0, -.5, 0); lt.scale.set(2.1, .32, 1); g.add(lt);
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([p, new THREE.Vector3(0, 0, 0)]),
+        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .26 }));
+      root.add(line);
+      const pk = new THREE.Mesh(packGeo, new THREE.MeshBasicMaterial({ color: col }));
+      root.add(pk); packets.push({ pk, p, o: i / NAMES.length, v: .12 + (i % 4) * .025 });
+      nodes.push({ g, p, o: i });
     }
 
-    // Deep field: nebula clouds, galaxies, planets, stars.
-    const neb = nebulaTex(), gal = galaxyTex();
-    const clouds = [];
-    for (let i = 0; i < (q.low ? 9 : 18); i++) {
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: neb, transparent: true, opacity: rand(.3, .65),
-        blending: THREE.AdditiveBlending, depthWrite: false }));
-      m.position.set(rand(-34, 34), rand(-18, 20), rand(-75, -25));
-      m.scale.setScalar(rand(26, 56)); m.material.rotation = rand(0, TAU);
-      root.add(m); clouds.push(m);
-    }
-    const galaxies = [];
-    [[-9.5, 4.6, -32, 17, .35], [12, 5.2, -42, 13, -.5], [-15, -4.5, -56, 16, .8], [16, -5, -64, 12, -.2]].forEach((d, i) => {
-      if (q.low && i > 1) return;
-      const m = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: gal, transparent: true, opacity: 1,
-        blending: THREE.AdditiveBlending, depthWrite: false }));
-      m.position.set(d[0], d[1], d[2]); m.scale.set(d[3], d[3] * .72, 1);
-      m.material.rotation = d[4]; root.add(m); galaxies.push(m);
-    });
-
-    const rimShader = (col, power) => new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      uniforms: { c: { value: new THREE.Color(col) } },
-      vertexShader: "varying vec3 vN; varying vec3 vV; void main(){ vec4 w = modelMatrix * vec4(position,1.0); vN = normalize(mat3(modelMatrix)*normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }",
-      fragmentShader: "uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - max(dot(normalize(vN),normalize(vV)),0.0), " + power + "); gl_FragColor = vec4(c, f * 1.15); }"
-    });
-    const planets = [];
-    [[-13.5, -3.2, -30, 1.8, 0x63b8ff], [-15.5, 2.4, -44, 1.2, 0xc79bff]].forEach((d) => {
-      const g = new THREE.Group();
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(d[3], 40, 28),
-        new THREE.MeshPhongMaterial({ color: 0x101a33, emissive: 0x080f22, shininess: 12 })));
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(d[3] * 1.035, 40, 28), rimShader(d[4], 2.6)));
-      g.position.set(d[0], d[1], d[2]); root.add(g); planets.push(g);
-    });
-    // One ringed world, quiet on the far right.
-    {
-      const g = new THREE.Group();
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(1.2, 40, 28),
-        new THREE.MeshPhongMaterial({ color: 0x18142c, emissive: 0x0b0a1c, shininess: 10 })));
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(1.24, 40, 28), rimShader(0xffc98a, 2.4)));
-      const ring = new THREE.Mesh(new THREE.RingGeometry(1.7, 2.75, 72),
-        new THREE.MeshBasicMaterial({ color: 0xb7a2e8, transparent: true, opacity: .28,
-          side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
-      ring.rotation.set(1.2, .3, .2); g.add(ring);
-      g.position.set(15, 6.2, -48); root.add(g); planets.push(g);
-    }
-
-    // Faint grid horizon: the field where intelligences register.
-    const gridMat = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
-      uniforms: { uTime: { value: 0 }, uStrength: { value: .2 } },
-      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-      fragmentShader: "uniform float uTime; uniform float uStrength; varying vec2 vUv; void main(){ vec2 g = abs(fract(vUv * vec2(26.0, 34.0) + vec2(0.0, uTime * .03)) - .5); float l = max(smoothstep(.47,.5,g.x), smoothstep(.47,.5,g.y)); float fade = smoothstep(.0,.35,vUv.y) * (1.0 - smoothstep(.6,1.0,vUv.y)); gl_FragColor = vec4(.22,.68,1.0, l * fade * uStrength); }"
-    });
-    const grid = new THREE.Mesh(new THREE.PlaneGeometry(90, 120), gridMat);
-    grid.rotation.x = -Math.PI / 2; grid.position.set(0, -6.2, -42); root.add(grid);
-
-    // The single luminous core: glass shell, wireframe, rings, bright heart.
-    const core = new THREE.Group(); flow.add(core);
-    core.add(new THREE.Mesh(new THREE.SphereGeometry(1.3, 48, 32), rimShader(0x8ad8ff, 2.2)));
-    core.add(new THREE.Mesh(new THREE.SphereGeometry(1.33, 24, 16),
-      new THREE.MeshBasicMaterial({ color: 0x7fd8ff, wireframe: true, transparent: true, opacity: .1,
-        blending: THREE.AdditiveBlending, depthWrite: false })));
-    const coreLight = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0xffd7b0,
-      transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false }));
-    coreLight.scale.setScalar(1.25); core.add(coreLight);
-    const coreHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: dot, color: 0x6aa8ff,
-      transparent: true, opacity: .38, blending: THREE.AdditiveBlending, depthWrite: false }));
-    coreHalo.scale.setScalar(5.6); core.add(coreHalo);
-    const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.62, .012, 8, 96),
-      new THREE.MeshBasicMaterial({ color: 0xffd39a, transparent: true, opacity: .55,
-        blending: THREE.AdditiveBlending, depthWrite: false }));
-    ringA.rotation.set(1.1, .3, 0); core.add(ringA);
-    const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.78, .008, 8, 96),
-      new THREE.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: .4,
-        blending: THREE.AdditiveBlending, depthWrite: false }));
-    ringB.rotation.set(.5, -1.1, .4); core.add(ringB);
-
-    // Many rivers of light flowing into the one core.
-    const streams = [], PER = 24, SN = q.low ? 3 : 7;
-    const orbN = SN * PER;
-    const orbPos = new Float32Array(orbN * 3), orbCol = new Float32Array(orbN * 3);
-    const c = new THREE.Color();
-    for (let i = 0; i < SN; i++) {
-      const a = (i / SN) * TAU + .3;
-      const from = new THREE.Vector3(Math.cos(a) * rand(13, 21), Math.sin(a) * rand(6, 11), rand(-26, -8));
-      const ctrl = new THREE.Vector3(from.x * .42, from.y * .38 + rand(-1.5, 1.5), -4);
-      const curve = new THREE.QuadraticBezierCurve3(from, ctrl, new THREE.Vector3(0, 0, 0));
-      const pts = curve.getPoints(64);
-      const col = i % 2 ? 0x4fc8ff : 0xa886ff;
-      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
-        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .22,
-          blending: THREE.AdditiveBlending, depthWrite: false }));
-      flow.add(line);
-      for (let j = 0; j < PER; j++) {
-        const k = i * PER + j;
-        c.set(j % 5 === 0 ? 0xffe0b8 : col).multiplyScalar(rand(.65, 1));
-        orbCol.set([c.r, c.g, c.b], k * 3);
-      }
-      streams.push({ pts, speed: rand(.045, .095), offset: rand(0, 1) });
-    }
-    const orbGeo = new THREE.BufferGeometry();
-    orbGeo.setAttribute("position", new THREE.BufferAttribute(orbPos, 3));
-    orbGeo.setAttribute("color", new THREE.BufferAttribute(orbCol, 3));
-    const orbs = new THREE.Points(orbGeo, new THREE.PointsMaterial({
-      size: .16, map: dot, vertexColors: true, transparent: true, opacity: .9,
-      blending: THREE.AdditiveBlending, depthWrite: false }));
-    flow.add(orbs);
-
-    scene.add(new THREE.DirectionalLight(0x9ec4ff, .65), new THREE.AmbientLight(0x223055, .45));
-
-    const stars = starField(q.low ? 700 : 1800, 60, 190,
-      [0xffffff, 0xbcd8ff, 0xffd9b8, 0xc9b6ff], .34, .82, dot);
-    scene.add(stars);
+    // Sparse telemetry points for depth, not stars or fantasy.
+    const tele = new THREE.Points(new THREE.BufferGeometry().setAttribute("position",
+      new THREE.Float32BufferAttribute((() => {
+        const a = []; for (let i = 0; i < (q.low ? 120 : 260); i++) a.push(rand(-24, 24), rand(-8, 10), rand(-18, -4));
+        return a;
+      })(), 3)), new THREE.PointsMaterial({ color: 0x6ea8e0, size: .05,
+        transparent: true, opacity: .5, map: dot, blending: THREE.AdditiveBlending, depthWrite: false }));
+    root.add(tele);
+    scene.add(new THREE.AmbientLight(0x26486e, .7));
 
     return {
       scene, camera,
       update(dt, t, w, h, view) {
         camera.aspect = w / h; camera.updateProjectionMatrix();
-        const s = view.scroll, wide = Math.min(1, w / 1100);
-        camera.position.set(view.mx * .9 + Math.sin(t * .04) * .35,
-          .3 + view.my * .5 + Math.sin(t * .03) * .2 - s * 1.3, 14 - s * 6.5);
-        camera.lookAt(0, -.3 - s * .6, -12);
-        flow.position.set((view.rtl ? -1 : 1) * (.9 + 2.3 * wide) * (1 - s * .55), -.2 + s * .45, 0);
-        flow.scale.setScalar((.78 + .22 * wide) * (1 + s * .45));
-        core.rotation.y = t * .12; core.rotation.x = Math.sin(t * .08) * .12;
-        ringA.rotation.z = t * .18; ringB.rotation.z = -t * .13;
-        coreLight.material.opacity = .75 + .15 * Math.sin(t * 1.1);
-        coreHalo.material.opacity = .3 + s * .22 + .06 * Math.sin(t * .7);
-        gridMat.uniforms.uTime.value = t;
-        gridMat.uniforms.uStrength.value = .2 + s * .45;
-        if (bloomPass) bloomPass.strength = .52 + s * .32;
-        stars.rotation.y = t * .004;
-        galaxies.forEach((g, i) => { g.material.rotation += dt * (i % 2 ? .004 : -.003); });
-        planets.forEach((p, i) => { p.rotation.y += dt * (.02 + i * .006); });
-        clouds.forEach((m, i) => { m.position.x += Math.sin(t * .04 + i) * dt * .06; });
-        streams.forEach((st, i) => {
-          for (let j = 0; j < PER; j++) {
-            const u = (t * st.speed + st.offset + j / PER) % 1;
-            const p = st.pts[(u * 64) | 0], k = (i * PER + j) * 3;
-            orbPos[k] = p.x; orbPos[k + 1] = p.y; orbPos[k + 2] = p.z;
-          }
+        const wide = Math.min(1, w / 1100), s = view.scroll;
+        camera.position.set(view.mx * .8 + Math.sin(t * .05) * .3, .6 + view.my * .4 - s * .6, 17 - s * 4.5);
+        camera.lookAt(0, 0, 0);
+        root.position.set((view.rtl ? -1 : 1) * (1.1 + 1.7 * wide) * (1 - s * .4), -.2 + s * .2, 0);
+        core.rotation.y = t * .16; ico.rotation.x = Math.sin(t * .07) * .2;
+        ringA.rotation.z = t * .14; ringB.rotation.z = -t * .1;
+        heart.material.opacity = .6 + .15 * Math.sin(t * 1.1);
+        grid.material.opacity = .3 + s * .25;
+        nodes.forEach((o) => { o.g.rotation.y = t * (.3 + (o.o % 3) * .1); });
+        packets.forEach((o) => {
+          const u = (t * o.v + o.o) % 1;
+          o.pk.position.set(o.p.x * (1 - u), o.p.y * (1 - u), o.p.z * (1 - u));
         });
-        orbGeo.attributes.position.needsUpdate = true;
+        tele.rotation.y = t * .004;
       }
     };
   }
@@ -696,7 +600,7 @@
     composer = new THREE.EffectComposer(renderer);
     renderPass = new THREE.RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera());
     composer.addPass(renderPass);
-    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(1280, 800), .58, .62, .52);
+    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(1280, 800), .32, .5, .65);
     composer.addPass(bloomPass);
   }
   const view = { mx: 0, my: 0, scroll: 0, rtl: false };
@@ -714,7 +618,6 @@
     const host = renderer.domElement.parentElement;
     view.scroll = Math.min(1, Math.max(0, (window.scrollY || 0) / Math.max(1, document.body.scrollHeight - window.innerHeight)));
     view.rtl = document.documentElement.dir === "rtl";
-    if (themeName === "sky" && window.SKY_FILM_ON) { renderer.clear(); return; }
     if (!current) { renderer.clear(); return; }
     current.render(renderer, host.clientWidth, host.clientHeight, dt, time, view);
   }
@@ -731,7 +634,6 @@
   function loop(now) {
     raf = requestAnimationFrame(loop);
     if (low && now - last < 30) return; // about 30 fps is enough on small machines
-    if (themeName === "sky" && window.SKY_FILM_ON) return;
     if (themeName === "arx" && now - last < 32) return; // earth: steady 30 fps cap
     if (!low) adapt(now - last);
     draw(now);
@@ -749,9 +651,6 @@
     if (current) dispose(current.scenes);
     renderer.setClearColor(0x000000, 0);
     const q = { low };
-    if (theme === "sky" && window.SKY_FILM_ON) {
-      current = null; return;
-    }
     if (theme === "sky") {
       if (!low && !still) ensureComposer();
       current = fullScreen(skyViewScene(q, dotTexture()));
@@ -767,7 +666,7 @@
       if (!window.THREE || !host || renderer) return;
       low = !!opts.low; still = !!opts.still;
       try { renderer = new THREE.WebGLRenderer({ antialias: !low, alpha: true, powerPreference: "high-performance" }); }
-      catch (e) { document.body.classList.add("no-webgl"); return; }
+      catch (e) { document.body.classList.add("no-webgl"); document.documentElement.classList.add("no-webgl"); return; }
       try {
         var gl = renderer.getContext(), ext = gl.getExtension("WEBGL_debug_renderer_info");
         var dev = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";

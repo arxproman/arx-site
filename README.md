@@ -3,12 +3,13 @@
 Independent home of **ARXPROMAN** — `One Ocean. Many Rivers.`
 
 A self-contained, zero-build static site: English + Persian (RTL), two worlds
-(ARX Earth / ARXProman Sky), self-hosted fonts, procedural WebGL and the
-unmodified ARXPROMAN brand film in the sky world.
+(ARX Earth / ARXProman Sky), self-hosted fonts and procedural WebGL.
 
-ARX Earth makes no product claims: every visible statement refers to source,
-contract, tests or a measured property of this repository. ARXProman Sky is the
-owner's exact film. Nothing here is classified or loaded from external CDNs.
+No human figure and no fictional product appears anywhere on the site. Every
+visible statement refers to source, contract, tests or a measured property of
+this repository. ARXProman Sky renders the real 16-module topology wired to
+`contract.js` v1.0.0; ARX Earth renders the engineering grid and measured checks.
+Nothing is classified and nothing loads from external CDNs.
 
 - No upstream fork, no framework, no CDN, no external API, no secrets.
 - Hosted on GitHub Pages: https://arxproman.github.io/ARXPROMAN/
@@ -29,8 +30,11 @@ PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs node contract.test.mjs
 ## Controls
 - `Alt+L` language (EN / فا)
 - `Alt+W` world (ARX Earth / ARXProman Sky)
-- `Alt+E` Lite mode (pauses film and heavy effects)
-- `♪` in the header toggles the original film audio
+- `Alt+E` Lite mode (reduces WebGL and effects)
+
+## Assets
+- `architecture.png` — generated system topology of the 16 real modules.
+- `gridtech.jpg` — generated non-human engineering backdrop.
 
 ## Credits
 See `credits.json` and `ArxCredits` for free tools and future collaborators.

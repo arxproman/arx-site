@@ -6,20 +6,16 @@ a{color:inherit;text-decoration:none}
 ::selection{background:var(--a);color:#000}
 .world{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s}
 html[data-look="earth"] .sky,html[data-look="sky"] .earth{opacity:0}
-.earth .photo{position:absolute;inset:0;background:url(human.jpg) center/cover;opacity:.16;filter:saturate(1.3) hue-rotate(-10deg);animation:kb 40s ease-in-out infinite alternate}
+.sky .tech-fallback{position:absolute;inset:0;background:url(architecture.png) center/cover;opacity:0;transition:opacity .8s}
+html[data-look="sky"] body.no-webgl .sky .tech-fallback{opacity:.9}
+html[data-look="sky"] body.no-webgl .sky .veil{opacity:.25}
+.earth .photo{position:absolute;inset:0;background:url(gridtech.jpg) center/cover;opacity:.18;animation:kb 40s ease-in-out infinite alternate}
 .earth .grid{position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/60px 60px;transform:perspective(600px) rotateX(70deg) translateY(30%);animation:gridrun 6s linear infinite;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
 .earth .glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 70% 40%,rgba(79,216,255,.18),transparent 70%),radial-gradient(50% 40% at 20% 80%,rgba(123,92,255,.16),transparent 70%)}
 #cube3d{position:absolute;inset:0}
 #stage3d{position:fixed;inset:0;z-index:0;pointer-events:none;transition:opacity 1.2s}
 html[data-look="sky"] #stage3d{opacity:1}
-#skyFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;transition:opacity 1.2s}
-html[data-look="sky"] #skyFilm{opacity:1}
-html[data-film="1"] #cube3d{opacity:0}
-html[data-film="1"] .world,html[data-film="1"] .marquee,html[data-film="1"] #flight{animation:none!important;opacity:0!important}
-html[data-film="1"] .hero .sky-t,html[data-film="1"] .sigil,html[data-film="1"] .hero .type{visibility:hidden}
-.sound{display:none}
-html[data-look="sky"] .sound{display:inline-flex}
-html[data-look="sky"] #stage3d:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,5,24,.3),rgba(10,5,24,.2) 42%,rgba(10,5,24,.18) 64%,rgba(10,5,24,.28))}
+html[data-look="sky"] #stage3d:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,24,.42),rgba(6,10,24,.26) 42%,rgba(6,10,24,.24) 64%,rgba(6,10,24,.38))}
 @media(max-width:760px){html[data-look="sky"] #stage3d:after{background:linear-gradient(180deg,rgba(10,5,24,.48),rgba(10,5,24,.34) 55%,rgba(10,5,24,.22))}}
 .sky .l{position:absolute;inset:-6%;background-position:center;background-size:cover}
 .sky .poster,.sky .realm{opacity:0}

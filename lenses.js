@@ -7,31 +7,31 @@
   var DATA = {
     en: {
       earth: {
-        claim: "A bubble in water learns the weight of the world by carrying it.",
-        counter: "Or it learns that carrying was never required of it."
+        claim: "A passing test proves the behavior it asserts.",
+        counter: "It says nothing about behavior no test asserts."
       },
       sky: {
-        claim: "What the water never saw, the sky carries without a sound.",
-        counter: "Or the sky is only the water, seen from a little further out."
+        claim: "A public graph makes every module visible.",
+        counter: "Visibility is not correctness; read the implementation."
       },
       air: {
-        claim: "Air sits above both and judges neither.",
-        counter: "Or air is borrowed from a world that asked for no witness."
+        claim: "Two languages share one contract.",
+        counter: "Parity checks keys, not the nuance of meaning."
       },
       switch: "Lens changed"
     },
     fa: {
       earth: {
-        claim: "حبابی در آب، وزنِ دنیا را با حملِ آن می‌شناسد.",
-        counter: "یا می‌آموزد که حمل کردن اصلاً بر عهده‌اش نبود."
+        claim: "تستِ Pass رفتاری را که می‌سنجد ثابت می‌کند.",
+        counter: "دربارهٔ رفتاری که هیچ تستی نمی‌سنجد، چیزی نمی‌گوید."
       },
       sky: {
-        claim: "آنچه آب هرگز ندید، آسمان بی‌صدا با خود دارد.",
-        counter: "یا آسمان همان آب است، فقط از کمی دورتر دیده شده."
+        claim: "نمودارِ عمومی هر ماژول را دیدنی می‌کند.",
+        counter: "دیدنی بودن، درستی نیست؛ پیاده‌سازی را بخوان."
       },
       air: {
-        claim: "هوا بر هر دو مشرف است و هیچ‌کدام را داوری نمی‌کند.",
-        counter: "یا هوا از دنیایی عاریه است که شاهدی نخواست."
+        claim: "دو زبان یک قرارداد را شریکند.",
+        counter: "برابری، کلیدها را می‌سنجد نه ظرافتِ معنا را."
       },
       switch: "لنز تغییر کرد"
     }
