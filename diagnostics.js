@@ -6,7 +6,7 @@
     "credits.json", "metrics.js", "visuals.js", "lenses.js", "contract.js", "i18n.js", "app.js", "scenes.js", "three.min.js",
     "tokens.css", "site.css", "architecture.png", "gridtech.jpg",
     "fonts/Vazirmatn-Regular.woff2",
-    "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2",
+    "fonts/Vazirmatn-Bold.woff2", "fonts/Lalezar.woff2", "sky/arxproman-clean.mp4", "sky/poster.jpg",
     "vendor/CopyShader.js", "vendor/LuminosityHighPassShader.js", "vendor/Pass.js",
     "vendor/RenderPass.js", "vendor/ShaderPass.js", "vendor/EffectComposer.js", "vendor/UnrealBloomPass.js"
   ];

@@ -49,12 +49,12 @@
     dynamic: Object.freeze({ en: Object.freeze({
     boot:"ARXPROMAN · OPEN ENGINEERING",lookEarth:"ARXProman · Sky →",lookSky:"← ARX · Earth",
     firstWave:"SOURCE",soon:"MEASURED",langBtn:"فا",langLabel:"Switch to Persian",langOn:"Persian enabled",langOff:"English enabled",worldSky:"Sky world",worldEarth:"Earth world",liteBtn:"Lite",fullBtn:"Full",liteOn:"Lite mode",liteOff:"Full mode",
-    typedEarth:["> contract validate → PASS","> 66 i18n keys · 23 assets 200","> 0 console errors · MIT source"],
+    typedEarth:["> contract validate → PASS","> 66 i18n keys · 25 assets 200","> 0 console errors · MIT source"],
     typedSky:["> گره‌ها: ۱۶ ماژول","> پیوندها: contract v1.0.0","> وضعیت: مخزن را بررسی کن"]
   }), fa: Object.freeze({
     boot:"ARXPROMAN · مهندسی آزاد",lookEarth:"آسمان · ARXProman",lookSky:"زمین · ARX",
     firstWave:"منبع",soon:"اندازه‌گیری",langBtn:"EN",langLabel:"Switch to English",langOn:"زبان فارسی فعال شد",langOff:"زبان انگلیسی فعال شد",worldSky:"جهان آسمان",worldEarth:"جهان زمین",liteBtn:"سبک",fullBtn:"کامل",liteOn:"حالت سبک",liteOff:"حالت کامل",
-    typedEarth:["> contract validate → PASS","> ۶۶ کلید i18n · ۲۳ دارایی ۲۰۰","> ۰ خطای کنسول · منبع MIT"],
+    typedEarth:["> contract validate → PASS","> ۶۶ کلید i18n · ۲۵ دارایی ۲۰۰","> ۰ خطای کنسول · منبع MIT"],
     typedSky:["> دریچه‌ای به دنیایی دیگر باز کن","> هر ایده یک عامل می‌گیرد","> یک اقیانوس، رودخانه‌های فراوان"]
   }) })
   });

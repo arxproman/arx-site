@@ -5,7 +5,10 @@ Independent home of **ARXPROMAN** — `One Ocean. Many Rivers.`
 A self-contained, zero-build static site: English + Persian (RTL), two worlds
 (ARX Earth / ARXProman Sky), self-hosted fonts and procedural WebGL.
 
-No human figure and no fictional product appears anywhere on the site. Every
+No human figure and no fictional product appears anywhere on the site.
+`sky/arxproman.mp4` is kept as the untouched source film (SHA exact); the site
+plays `sky/arxproman-clean.mp4`, a human-free visual with the original audio
+stream copied byte-for-byte. Every
 visible statement refers to source, contract, tests or a measured property of
 this repository. ARXProman Sky renders the real 16-module topology wired to
 `contract.js` v1.0.0; ARX Earth renders the engineering grid and measured checks.
