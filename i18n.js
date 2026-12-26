@@ -11,9 +11,9 @@
     heroEarthTag:"ARX · زمین · متن‌باز، قابلِ ممیزی",
     heroEarthTitle:'کد را بخوان.<br><span class="grad">اثبات را بسنج.</span>',
     heroEarthLead:"یک فضای مهندسی آزاد. هر ادعای این صفحه به منبع، قرارداد، تست یا اندازه‌گیری متصل است؛ نقد پذیرفته است.",
-    heroSkyTag:"ARXProman · آسمان · شبکهٔ هوش‌ها",
-    heroSkyTitle:'شبکه را ببین.<br><span class="grad">هر پیوند را بسنج.</span>',
-    heroSkyLead:"یک قرارداد. شانزده ماژول. هر پیوند در مخزن قابلِ آزمون است.",
+    heroSkyTag:"ARXProman · آسمان · فراتر از نقشه",
+    heroSkyTitle:'خیال را فراتر ببر.<br><span class="grad">همیشه بساز.</span>',
+    heroSkyLead:"یک اقیانوس. رودخانه‌های فراوان. دنیایی که هر ایده یک عامل می‌گیرد و هر عامل با مدرک بازمی‌گردد.",
     joinCrew:"اثبات را ببین ↓",scroll:"پیمایش ↓",
     visionEyebrow:"۰۱ — چشم‌انداز",
     man1:"محصولِ تمام‌شده نیست.",man2:"وعده نیست.",man3:"<em>جعبهٔ سیاه</em> نیست.",
@@ -26,11 +26,11 @@
     halvesEyebrow:"۰۵ — دو سویه",halvesTitle:'منبع.<br><span class="grad">شاهد.</span>',
     halvesLead:"یک سو کد است، سوی دیگر شاهدی که آن را می‌سنجد.",
     brainAlt:"شبکه‌ای مداری در برخورد با رشته‌های زنده",
-    worldsEyebrow:"۰۶ — دو جهان",worldsTitle:'زمین می‌سازد.<br><span class="grad">آسمان می‌بیند.</span>',
-    worldsLead:"ARX منبع، تست و اندازه‌گیری است. ARXProman نمودار زندهٔ شبکه است.",
+    worldsEyebrow:"۰۶ — دو جهان",worldsTitle:'زمین می‌سازد.<br><span class="grad">آسمان رؤیا می‌بیند.</span>',
+    worldsLead:"ARX منبع، تست و اندازه‌گیری است. ARXProman فیلم و تمثیل است.",
     switchWorlds:"تغییر جهان ↗",realmAlt:"آب، خط‌الرأس دوردست و ستارگان بالا با حبابی بالارونده",
-    teamEyebrow:"۰۸ — تیم",teamTitle:'دو برنامه‌نویس.<br><span class="grad">بی‌نام.</span>',posterAlt:"نمودار توپولوژی شانزده ماژول متصل به یک قرارداد",
-    whoArx:"اجرا و اثبات.",whoArxproman:"شبکه و سامانه‌ها.",
+    teamEyebrow:"۰۸ — تیم",teamTitle:'دو برنامه‌نویس.<br><span class="grad">بی‌نام.</span>',posterAlt:"دو چهرهٔ بی‌نام روبه‌روی کهکشانی نورانی",
+    whoArx:"دنیای زمین.",whoArxproman:"دنیای آسمان.",
     motto:'یک اقیانوس. <span class="grad">رودخانه‌های فراوان.</span>',
     joinEyebrow:"۰۹ — متن‌باز",joinTitle:"مخزن را بخوان.",
     joinLead:"منبع، قرارداد، تست و فهرست ممیزی عمومی‌اند؛ بخوان، نقد کن یا به کار بگیر.",
@@ -41,7 +41,7 @@
     lensEarth:"زمین",
     lensSky:"آسمان",
     lensAir:"هوا",
-    lensParableLabel:"چارچوب",
+    lensParableLabel:"تمثیل",
     lensCounter:"نقض را ببین ↗",
     lensNote:"فقط تنظیمات نمایش در مرورگر تو ذخیره می‌شود؛ دادهٔ شخصی نه.",
     footerRight:"یک اقیانوس. رودخانه‌های فراوان."
@@ -49,12 +49,12 @@
     dynamic: Object.freeze({ en: Object.freeze({
     boot:"ARXPROMAN · OPEN ENGINEERING",lookEarth:"ARXProman · Sky →",lookSky:"← ARX · Earth",
     firstWave:"SOURCE",soon:"MEASURED",langBtn:"فا",langLabel:"Switch to Persian",langOn:"Persian enabled",langOff:"English enabled",worldSky:"Sky world",worldEarth:"Earth world",liteBtn:"Lite",fullBtn:"Full",liteOn:"Lite mode",liteOff:"Full mode",
-    typedEarth:["> contract validate → PASS","> 66 i18n keys · 25 assets 200","> 0 console errors · MIT source"],
-    typedSky:["> گره‌ها: ۱۶ ماژول","> پیوندها: contract v1.0.0","> وضعیت: مخزن را بررسی کن"]
+    typedEarth:["> contract validate → PASS","> 66 i18n keys · 28 assets 200","> 0 console errors · MIT source"],
+    typedSky:["> open a door to another world","> every idea gets an agent","> one ocean, many rivers"]
   }), fa: Object.freeze({
     boot:"ARXPROMAN · مهندسی آزاد",lookEarth:"آسمان · ARXProman",lookSky:"زمین · ARX",
     firstWave:"منبع",soon:"اندازه‌گیری",langBtn:"EN",langLabel:"Switch to English",langOn:"زبان فارسی فعال شد",langOff:"زبان انگلیسی فعال شد",worldSky:"جهان آسمان",worldEarth:"جهان زمین",liteBtn:"سبک",fullBtn:"کامل",liteOn:"حالت سبک",liteOff:"حالت کامل",
-    typedEarth:["> contract validate → PASS","> ۶۶ کلید i18n · ۲۵ دارایی ۲۰۰","> ۰ خطای کنسول · منبع MIT"],
+    typedEarth:["> contract validate → PASS","> ۶۶ کلید i18n · ۲۸ دارایی ۲۰۰","> ۰ خطای کنسول · منبع MIT"],
     typedSky:["> دریچه‌ای به دنیایی دیگر باز کن","> هر ایده یک عامل می‌گیرد","> یک اقیانوس، رودخانه‌های فراوان"]
   }) })
   });

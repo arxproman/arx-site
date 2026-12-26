@@ -43,7 +43,7 @@
   // Real files and properties of this repository — nothing speculative.
   var core = ["contract.js", "i18n.js", "app.js", "scenes.js", "visuals.js", "lenses.js",
     "diagnostics.js", "metrics.js", "credits.js", "tokens.css", "site.css", "contract.test.mjs",
-    "fonts/", "gridtech.jpg", "architecture.png", "LICENSE"];
+    "fonts/", "sky/arxproman.mp4", "images/", "LICENSE"];
   var prods = ["EN / FA parity · 66 keys", "contract validate · PASS",
     "28 local assets · 200", "0 console errors", "0 external CDN", "0 hardcoded secrets",
     "Reduced-motion guard", "no-WebGL fallback", "Lite mode",
@@ -281,7 +281,9 @@
       if (window.SKY_FILM_ON) {
         var pr = film.play();
         if (pr && pr.catch) pr.catch(function () { window.SKY_FILM_ON = false; html.dataset.film = "0"; });
-      } else film.pause();
+      } else {
+        film.pause();
+      }
       if (sBtn) {
         sBtn.setAttribute("aria-pressed", film.muted ? "false" : "true");
         sBtn.textContent = film.muted ? "♪" : "♫";
